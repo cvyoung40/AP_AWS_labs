@@ -1,0 +1,380 @@
+Security Monitoring Lab
+
+
+
+---Run the cmd to set up cloud watch agent on the DB server---
+sudo yum install -y amazon-cloudwatch-agent
+
+
+---Run the cmd to set an environment variable to hold the name of the S3 bucket:
+TestBucket=lab-network-test-us-west-2-514326901
+
+
+---Upload bucket via s3 api---
+aws s3 cp ~/SampleData.zip s3://$TestBucket/
+
+
+---Cloud Watch alarm source code for NAT gateway notification---
+{
+  "source": [
+    "aws.cloudwatch"
+  ],
+  "detail-type": [
+    "CloudWatch Alarm State Change"
+  ],
+  "resources": [
+    "arn:aws:cloudwatch:us-west-2:995693740515:alarm:NAT gateway outgoing traffic alarm"
+  ]
+}
+
+
+Task 1: Send local logs from an EC2 instance to Cloudwatch
+In this task, you install the Amazon CloudWatch agent on an Amazon Linux 2 EC2 instance. The instance serves as the database server for your customer facing blog site and contains sensitive information, so you would like to easily monitor any abnormalities.
+
+Task 1.1: Install the CloudWatch agent
+At the top of the AWS Management Console page, in the unified search bar, search for and choose EC2.
+If you do not have the AWS Management Console tab open, follow the steps in the Start Lab section to log into the AWS Management Console.
+
+In the navigation pane at the left of the page, choose Instances.
+
+Select Database Server and then, at the upper-right of the page, choose Connect.
+
+On the Connect to instance page, choose the Session Manager tab, and then choose Connect.
+
+ A new web browser tab opens with a console connection to the instance. A set of commands are run automatically when you connect to the instance that change to the user’s home directory and display the path of the working directory, similar to this:
+
+
+cd HOME; pwd
+sh-4.2$ cd HOME; pwd
+/home/ec2-user
+sh-4.2$
+First, install the Amazon CloudWatch agent package.
+
+ Run the following command to install the CloudWatch agent package:
+ On a Windows-based computer, you might need to use Ctrl + Shift + V or open the context menu (right-click) to paste text into a Session Manager console window.
+
+
+sudo yum install -y amazon-cloudwatch-agent
+ Run the following command to start the CloudWatch agent configuration wizard:
+
+sudo /opt/aws/amazon-cloudwatch-agent/bin/amazon-cloudwatch-agent-config-wizard
+ The wizards opens to the following menu:
+
+
+================================================================
+= Welcome to the Amazon CloudWatch Agent Configuration Manager =
+=                                                              =
+= CloudWatch Agent allows you to collect metrics and logs from =
+= your host and send them to CloudWatch. Additional CloudWatch =
+= charges may apply.                                           =
+================================================================
+On which OS are you planning to use the agent?
+1. linux
+2. windows
+3. darwin
+default choice: [1]:
+Enter 1 for linux.
+
+For Are you using EC2 or On-Premises hosts?, enter 1 for EC2.
+
+For Which user are you planning to run the agent?, enter 2 for root.
+
+For Do you want to turn on StatsD daemon?, enter 2 for no.
+
+For Do you want to monitor metrics from CollectD?, enter 2 for no.
+
+For Do you want to monitor any host metrics?, enter 2 for no.
+
+For Do you have any existing CloudWatch Log Agent configuration file to import for migration?, enter 2 for no.
+
+For Do you want to monitor any log files?, enter 1 for yes.
+
+For Log file path:, enter /var/log/secure.
+
+For Log group name:, enter database_server_security_logs.
+
+For Log group class: press Enter to keep the default value of 1.
+
+For Log stream name:, press Enter to keep the default value of {instance_id}.
+
+For Log Group Retention in days, press Enter to keep the default value of 1.
+
+For Do you want to specify any additional log files to monitor?, enter 2 for no.
+
+For Do you want the CloudWatch agent to also retrieve X-ray traces?, enter 2 for no.
+
+ If you need to modify the CloudWatch agent configuration in the future, you can find it at /opt/aws/amazon-cloudwatch-agent/bin/config.json.
+
+For Do you want to store the config in the SSM parameter store?, enter 2 for no.
+ You should receive a Program exits now message and return to the shell prompt.
+
+ Run the following command to start the CloudWatch agent service:
+
+sudo /opt/aws/amazon-cloudwatch-agent/bin/amazon-cloudwatch-agent-ctl -a fetch-config -m ec2 -s -c file:/opt/aws/amazon-cloudwatch-agent/bin/config.json
+ Notice the file path to the config.json file at the end of the command, which is the CloudWatch agent configuration file that you created with the CloudWatch agent wizard.
+
+ The output should display information about the configuration file that is loaded by the agent…similar to this:
+
+
+****** processing amazon-cloudwatch-agent ******
+/opt/aws/amazon-cloudwatch-agent/bin/config-downloader --output-dir /opt/aws/amazon-cloudwatch-agent/etc/amazon-cloudwatch-agent.d --download-source file:/opt/aws/amazon-cloudwatch-agent/bin/config.json --mode ec2 --config /opt/aws/amazon-cloudwatch-agent/etc/common-config.toml --multi-config default
+Successfully fetched the config and saved in /opt/aws/amazon-cloudwatch-agent/etc/amazon-cloudwatch-agent.d/file_config.json.tmp
+Start configuration validation...
+/opt/aws/amazon-cloudwatch-agent/bin/config-translator --input /opt/aws/amazon-cloudwatch-agent/etc/amazon-cloudwatch-agent.json --input-dir /opt/aws/amazon-cloudwatch-agent/etc/amazon-cloudwatch-agent.d --output /opt/aws/amazon-cloudwatch-agent/etc/amazon-cloudwatch-agent.toml --mode ec2 --config /opt/aws/amazon-cloudwatch-agent/etc/common-config.toml --multi-config default
+2022/02/14 16:48:34 Reading json config file path: /opt/aws/amazon-cloudwatch-agent/etc/amazon-cloudwatch-agent.d/file_config.json.tmp ...
+Valid Json input schema.
+I! Detecting run_as_user...
+No csm configuration found.
+No metric configuration found.
+Configuration validation first phase succeeded
+/opt/aws/amazon-cloudwatch-agent/bin/amazon-cloudwatch-agent -schematest -config /opt/aws/amazon-cloudwatch-agent/etc/amazon-cloudwatch-agent.toml
+Configuration validation second phase succeeded
+Configuration validation succeeded
+amazon-cloudwatch-agent has already been stopped
+Created symlink from /etc/systemd/system/multi-user.target.wants/amazon-cloudwatch-agent.service to /etc/systemd/system/amazon-cloudwatch-agent.service.
+Redirecting to /bin/systemctl restart amazon-cloudwatch-agent.service
+ Run the following command to verify the status of the CloudWatch agent service:
+
+sudo /opt/aws/amazon-cloudwatch-agent/bin/amazon-cloudwatch-agent-ctl -m ec2 -a status
+ The output should show that the CloudWatch agent is running, similar to this:
+
+
+{
+  "status": "running",
+  "starttime": "2022-02-13T04:10:07+0000",
+  "configstatus": "configured",
+  "cwoc_status": "stopped",
+  "cwoc_starttime": "",
+  "cwoc_configstatus": "not configured",
+  "version": "1.247347.4"
+}
+Task 1.2: Generate authentication failures in the security logs
+ Run the following command to attempt to log in as dbdev:
+
+su dbdev
+When prompted for a password, be creative and try to guess what the password might be! Remember, you are trying to generate authentication failures, so failed logins are what you want.
+
+Repeat the previous two steps three more times to generate a total of 4 failed login attempts.
+
+Task 1.3: Verify the log files are sent to CloudWatch
+Return to your web browser tab with the EC2 management console.
+
+At the top of the page, in the unified search bar, search for and choose CloudWatch.
+
+In the navigation pane at the left of the page, under Logs, choose Log groups.
+
+On the Log groups page, select the link for the database_server_security_logs log group.
+
+ If the database_server_security_logs is not listed, wait 1 minute, and then choose the  refresh button at the upper-right of the page.
+
+On the database_server_security_logs page, choose the Log streams tab.
+In the Log streams section, notice there is one log stream that is named with the EC2 instance ID of the database server instance.
+
+Choose the link for the log stream name to view the security logs from the database server instance.
+ Congratulations! You have successfully installed the CloudWatch agent on an EC2 instance and configured it to send security logs to CloudWatch.
+
+Task 2: Create a CloudWatch alarm and notification
+Now that you are sending the security logs from the database server to CloudWatch, you can create CloudWatch metrics and alarms to monitor the logs for any abnormal behavior.
+
+In this task, you create a CloudWatch metric filter to locate authentication failure event messages in the logs from the database server. You then create a CloudWatch alarm and notification to email you any time there are too many login failures within a 5 minute window.
+
+Task 2.1: Create a metric filter
+In the navigation breadcrumbs at the top of the page, select the database_server_security_logs link.
+
+On the database_server_security_logs page, choose the Metric filters tab.
+
+At the upper-right of the Metric filters section, choose Create metric filter.
+
+On the Define pattern page:
+
+In the Create filter pattern section, for Filter pattern, enter "authentication failure".
+In the Test pattern section, for Select log data to test, select the EC2 instance ID for the database server.
+ The EC2 instance ID should match the value of DatabaseServerId listed to the left of these instructions.
+Choose Test pattern.
+ Under Results, you should find a number of authentication failure log message that matches the number of times you failed to log in as dbdev on the Database Server instance. Only the last 50 log messages are used as a sample to test your filter pattern with. If you don’t see any results during your pattern test, you can try generating authentication failures again.
+
+At the bottom of the page, choose Next.
+
+On the Assign metric page:
+
+In the Create filter name section, for Filter name, enter database server authentication failures.
+In the Metric details section, for Metric namespace, enter authentication failures and verify the Create new option is toggled on .
+For Metric name, enter database server authentication failures.
+For Metric value, enter 1.
+For Default value, enter 0.
+At the bottom of the page, choose Next.
+
+On the Review and create page, choose Create metric filter.
+
+ You should notice a  Metric filter “database server authentication failures” has been created. message at the top of the page.
+
+Task 2.2: Create a CloudWatch alarm from a metric filter
+On the database_server_security_logs page, on the Metric filters tab, you should see a card for database server authentication failures filter.
+
+Select the checkbox  at the upper-right corner of the database server authentication failures card.
+
+Choose Create alarm .
+
+A new web browser tab opens to the Specify metrics and conditions page.
+
+On the Specify metrics and conditions page, in the Metric section, verify the following defaults:
+For Metric name, enter database server authentication failures.
+For Statistic, select Sum.
+For Period, select 5 minutes.
+In the Conditions section:
+For Threshold type, select  Static.
+For Whenever database server authentication failures is…, select  Greater.
+For than…, enter 2.
+Expand the Additional configuration section, and then:
+For Missing data treatment, select Treat missing data as good (not breaching threshold).
+At the bottom of the page, choose Next.
+
+On the Configure actions page, in the Notification section:
+
+For Alarm state trigger, select  In alarm.
+For Send a notification to the following SNS topic, select  Create new topic.
+For Create a new topic…, enter CloudWatch_alarm_notifications.
+For Email endpoints that will receive the notification…, enter your email address.
+Choose Create topic.
+
+At the bottom of the page, choose Next.
+
+On the Add name and description page:
+
+For Alarm name, enter database server authentication failures alarm.
+For Alarm description, enter Alarms and notifies for more than 2 authentication failures over a span of 5 minutes.
+Choose Next.
+
+At the bottom of the Preview and create page, choose Create alarm.
+
+ You should notice two banners at the top of the page:
+
+ Successfully created alarm database server authentication failures alarm.
+
+ Some subscriptions are pending confirmation
+
+You must confirm your email address before Amazon SNS can send notification messages to you.
+
+Check your email for a message from AWS Notifications with a subject line of AWS Notification - Subscription Confirmation.
+The message should look similar to this:
+
+You have chosen to subscribe to the topic: arn:aws:sns:us-west-2:111122223333:CloudWatch_alarm_notifications
+
+To confirm this subscription, click or visit the link below (If this was in error no action is necessary): Confirm subscription
+
+Please do not reply directly to this email. If you wish to remove yourself from receiving all future SNS subscription confirmation requests please send an email to sns-opt-out
+
+Select the Confirm subscription link.
+ A new web browser tab should open to a Subscription confirmed! page.
+
+Close your web browser tab with the Subscription confirmed! page.
+
+In the Some subscriptions are pending confirmation banner at top of the page, choose View SNS Subscriptions.
+
+On the Subscriptions page, verify that the status for the CloudWatch_alarm_notifications topic is  Confirmed.
+
+Close your web browser tab with the Subscriptions page.
+
+Task 2.3: Verify the alarm is activated
+In the CloudWatch navigation pane at the left of the page, under Alarms, choose All alarms.
+
+Select the database server authentication failures alarm link to view the alarm details.
+
+Scroll down the page to the Details tab.
+
+ Is the alarm State currently In alarm or OK? What do you think has caused the current state of the alarm?
+
+When you configured the alarm, you set it to alert for two or more authentication failures in a five minute time span. If that situation occurs, the alarm state changes to In alarm until there is another time span of five or more minutes where there are no authentication failures, at which point the alarm state changes back to OK.
+
+If the alarm state is  OK, return to the Database Server console session and attempt to log in as dbdev again.
+Refer to Task 1.2 for the commands to attempt to log in as dbdev, if necessary.
+
+Return to your web browser tab with the database server authentication failures alarm and refresh the page.
+ It can take approximately 2 minutes for the alarm state to change to In alarm.
+
+The alarm status should now be  In alarm and you should receive an email notification regarding the state change.
+
+ Congratulations! You have successfully created a CloudWatch alarm and notification to monitor authentication failures on an EC2 instance.
+
+Task 3: Monitor a NAT gateway
+In addition to monitoring authentication failures, you want to monitor for abnormal outgoing network traffic.
+
+In this task, you create a CloudWatch alarm to monitor metrics related to outgoing traffic through a NAT gateway.
+
+Task 3.1: Create a CloudWatch alarm to monitor outgoing network traffic through the NAT gateway
+In the CloudWatch navigation pane at the left of the page, under Alarms, choose All alarms.
+
+At the upper-right of the Alarms page, choose Create alarm.
+
+On the Specify metric and conditions page, choose Select metric.
+
+In the Metrics section, under AWS namespaces, choose NATGateway.
+
+Choose Nat Gateway Metrics.
+
+In the search bar at the top of the Metrics section, search for BytesOutToDestination.
+
+The list of metrics should now be filtered to only show the BytesOutToDestination metric name.
+
+Select the metric with a NatGatewayId that matches the NatGatewayId value listed to the left of these instructions.
+
+At the bottom of the page, choose Select metric.
+
+On the Specify metrics and conditions page, in the Metric section:
+
+For Metric name, enter BytesOutToDestination.
+For NatGatewayId, verify it matches the NatGatewayId value listed to the left of these instructions.
+For Statistic, select Sum.
+For Period, select 15 minutes.
+In the Conditions section:
+For Threshold type, select  Static.
+For Whenever BytesOutToDestination is…, select  Greater.
+For than…, enter 2000000.
+At the bottom of the page, choose Next.
+
+On the Configure actions page, in the Notification section:
+
+For Alarm state trigger, select  In alarm.
+For Send a notification to the following SNS topic, select  Select an existing SNS topic.
+For Send a notification to…, select CloudWatch_alarm_notifications.
+At the bottom of the page, choose Next.
+
+On the Add name and description page:
+
+For Alarm name, enter NAT gateway outgoing traffic alarm.
+For Alarm description, enter Alarms and notifies for more than 2 MB of outgoing network traffic over 15 minutes.
+Choose Next.
+
+At the bottom of the Preview and create page, choose Create alarm.
+
+ You should notice a  Successfully created alarm NAT gateway outgoing traffic alarm. message at the top of the page.
+
+Task 3.2: Generate enough outgoing traffic to activate the alarm
+Next, you upload data to an S3 bucket to generate enough outgoing traffic to trigger the alarm. A sample file named SampleData.zip was added to the Database Server instance during the lab environment build process. The file has a size of approximately 2.3 MB.
+
+Return to your web browser tab with the console connection to the Database Server instance.
+
+ Run the following command to set an environment variable to hold the name of the S3 bucket:
+
+Replace the TEST_BUCKET placeholder value with the TestBucket value listed to the left of these instructions.
+
+TestBucket=TEST_BUCKET
+ Run the following command to upload the SampleData.zip file to an S3 bucket in the lab environment:
+
+aws s3 cp ~/SampleData.zip s3://$TestBucket/
+ The output should display an upload message, which indicates the file uploaded to S3 successfully.
+
+Return to your web browser tab with the CloudWatch console.
+
+If you are not on the Alarms page already, in the navigation pane at the left of the page, choose All alarms.
+
+Wait approximately 1-2 minutes and then refresh the page. You should notice that NAT gateway outgoing traffic alarm now has a status of  In alarm. You should also receive a notification email from AWS Notifications with the details of the alarm status change.
+
+ Congratulations! You have successfully created a CloudWatch alarm to monitor outgoing network traffic through a NAT gateway!
+
+Conclusion
+ Congratulations! You now have successfully:
+
+Configured an Amazon Linux 2 instance to send log files to Amazon CloudWatch
+Created Amazon CloudWatch alarms and notifications to monitor for failed login attempts
+Created Amazon CloudWatch alarms to monitor network traffic through a NAT gateway

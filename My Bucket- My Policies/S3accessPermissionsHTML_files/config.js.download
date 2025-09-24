@@ -1,0 +1,1674 @@
+if (!window.Aramis) {
+  window.Aramis = {};
+}
+
+let isLunaPage = false;
+const lunaPaths = ["review-node-insights","explore-nodes","diagnose-and-remediate","just-in-time-node-access","settings"];
+lunaPaths.forEach(path => {
+  if (window.location.href.includes(`/systems-manager/${path}`)) {
+    isLunaPage = true;
+  }
+})
+
+const newConfig = {
+  "Categories": [
+    {
+      "Denylist": {
+        "Regions": [
+          "us-gov-west-1",
+          "cn-north-1",
+          "us-iso-east-1",
+          "us-isob-east-1",
+          "cn-northwest-1",
+          "us-gov-east-1",
+          "us-isoc-east-1",
+          "us-iso-west-1",
+          "us-isod-east-1",
+          "us-isob-closed-1",
+          "us-isof-east-1",
+          "us-isof-south-1",
+          "eu-isoe-west-1",
+          "us-isob-west-1",
+          "eusc-de-east-1",
+          "ap-east-1",
+          "me-south-1",
+          "af-south-1",
+          "eu-south-1",
+          "in-amazon-1",
+          "ap-southeast-3",
+          "me-central-1",
+          "eu-central-2",
+          "eu-south-2",
+          "ap-south-2",
+          "ap-southeast-4",
+          "il-central-1",
+          "ca-west-1",
+          "ap-southeast-5",
+          "us-northeast-1",
+          "mx-central-1",
+          "ap-southeast-7",
+          "ap-east-2",
+          "ap-southeast-6",
+          "ap-northeast-3"
+        ]
+      },
+      "Id": "reviewNodeInsights",
+      "Url": "/systems-manager/review-node-insights",
+      "ripId": "ssm-luna-console",
+      "Blacklist": {
+        "Regions": [
+          "us-gov-west-1",
+          "cn-north-1",
+          "us-iso-east-1",
+          "us-isob-east-1",
+          "cn-northwest-1",
+          "us-gov-east-1",
+          "us-isoc-east-1",
+          "us-iso-west-1",
+          "us-isod-east-1",
+          "us-isob-closed-1",
+          "us-isof-east-1",
+          "us-isof-south-1",
+          "eu-isoe-west-1",
+          "us-isob-west-1",
+          "eusc-de-east-1",
+          "ap-east-1",
+          "me-south-1",
+          "af-south-1",
+          "eu-south-1",
+          "in-amazon-1",
+          "ap-southeast-3",
+          "me-central-1",
+          "eu-central-2",
+          "eu-south-2",
+          "ap-south-2",
+          "ap-southeast-4",
+          "il-central-1",
+          "ca-west-1",
+          "ap-southeast-5",
+          "us-northeast-1",
+          "mx-central-1",
+          "ap-southeast-7",
+          "ap-east-2",
+          "ap-southeast-6",
+          "ap-northeast-3"
+        ]
+      }
+    },
+    {
+      "Denylist": {
+        "Regions": [
+          "us-gov-west-1",
+          "cn-north-1",
+          "us-iso-east-1",
+          "us-isob-east-1",
+          "cn-northwest-1",
+          "us-gov-east-1",
+          "us-isoc-east-1",
+          "us-iso-west-1",
+          "us-isod-east-1",
+          "us-isob-closed-1",
+          "us-isof-east-1",
+          "us-isof-south-1",
+          "eu-isoe-west-1",
+          "us-isob-west-1",
+          "eusc-de-east-1",
+          "ap-east-1",
+          "me-south-1",
+          "af-south-1",
+          "eu-south-1",
+          "in-amazon-1",
+          "ap-southeast-3",
+          "me-central-1",
+          "eu-central-2",
+          "eu-south-2",
+          "ap-south-2",
+          "ap-southeast-4",
+          "il-central-1",
+          "ca-west-1",
+          "ap-southeast-5",
+          "us-northeast-1",
+          "mx-central-1",
+          "ap-southeast-7",
+          "ap-east-2",
+          "ap-southeast-6",
+          "ap-northeast-3"
+        ]
+      },
+      "Id": "exploreNodes",
+      "Url": "/systems-manager/explore-nodes",
+      "ripId": "ssm-luna-console",
+      "Blacklist": {
+        "Regions": [
+          "us-gov-west-1",
+          "cn-north-1",
+          "us-iso-east-1",
+          "us-isob-east-1",
+          "cn-northwest-1",
+          "us-gov-east-1",
+          "us-isoc-east-1",
+          "us-iso-west-1",
+          "us-isod-east-1",
+          "us-isob-closed-1",
+          "us-isof-east-1",
+          "us-isof-south-1",
+          "eu-isoe-west-1",
+          "us-isob-west-1",
+          "eusc-de-east-1",
+          "ap-east-1",
+          "me-south-1",
+          "af-south-1",
+          "eu-south-1",
+          "in-amazon-1",
+          "ap-southeast-3",
+          "me-central-1",
+          "eu-central-2",
+          "eu-south-2",
+          "ap-south-2",
+          "ap-southeast-4",
+          "il-central-1",
+          "ca-west-1",
+          "ap-southeast-5",
+          "us-northeast-1",
+          "mx-central-1",
+          "ap-southeast-7",
+          "ap-east-2",
+          "ap-southeast-6",
+          "ap-northeast-3"
+        ]
+      }
+    },
+    {
+      "Denylist": {
+        "Regions": [
+          "us-gov-west-1",
+          "cn-north-1",
+          "us-iso-east-1",
+          "us-isob-east-1",
+          "cn-northwest-1",
+          "us-gov-east-1",
+          "us-isoc-east-1",
+          "us-iso-west-1",
+          "us-isod-east-1",
+          "us-isob-closed-1",
+          "us-isof-east-1",
+          "us-isof-south-1",
+          "eu-isoe-west-1",
+          "us-isob-west-1",
+          "eusc-de-east-1",
+          "ap-east-1",
+          "me-south-1",
+          "af-south-1",
+          "eu-south-1",
+          "in-amazon-1",
+          "ap-southeast-3",
+          "me-central-1",
+          "eu-central-2",
+          "eu-south-2",
+          "ap-south-2",
+          "ap-southeast-4",
+          "il-central-1",
+          "ca-west-1",
+          "ap-southeast-5",
+          "us-northeast-1",
+          "mx-central-1",
+          "ap-southeast-7",
+          "ap-east-2",
+          "ap-southeast-6",
+          "ap-northeast-3"
+        ]
+      },
+      "Id": "diagnoseAndRemediate",
+      "ripId": "ssm-luna-health",
+      "Url": "/systems-manager/diagnose-and-remediate",
+      "Blacklist": {
+        "Regions": [
+          "us-gov-west-1",
+          "cn-north-1",
+          "us-iso-east-1",
+          "us-isob-east-1",
+          "cn-northwest-1",
+          "us-gov-east-1",
+          "us-isoc-east-1",
+          "us-iso-west-1",
+          "us-isod-east-1",
+          "us-isob-closed-1",
+          "us-isof-east-1",
+          "us-isof-south-1",
+          "eu-isoe-west-1",
+          "us-isob-west-1",
+          "eusc-de-east-1",
+          "ap-east-1",
+          "me-south-1",
+          "af-south-1",
+          "eu-south-1",
+          "in-amazon-1",
+          "ap-southeast-3",
+          "me-central-1",
+          "eu-central-2",
+          "eu-south-2",
+          "ap-south-2",
+          "ap-southeast-4",
+          "il-central-1",
+          "ca-west-1",
+          "ap-southeast-5",
+          "us-northeast-1",
+          "mx-central-1",
+          "ap-southeast-7",
+          "ap-east-2",
+          "ap-southeast-6",
+          "ap-northeast-3"
+        ]
+      }
+    },
+    {
+      "Denylist": {
+        "Regions": [
+          "us-gov-west-1",
+          "cn-north-1",
+          "us-iso-east-1",
+          "us-isob-east-1",
+          "cn-northwest-1",
+          "us-gov-east-1",
+          "us-isoc-east-1",
+          "us-iso-west-1",
+          "us-isod-east-1",
+          "us-isob-closed-1",
+          "us-isof-east-1",
+          "us-isof-south-1",
+          "eu-isoe-west-1",
+          "us-isob-west-1",
+          "eusc-de-east-1",
+          "ap-east-1",
+          "me-south-1",
+          "af-south-1",
+          "eu-south-1",
+          "in-amazon-1",
+          "ap-southeast-3",
+          "me-central-1",
+          "eu-central-2",
+          "eu-south-2",
+          "ap-south-2",
+          "ap-southeast-4",
+          "il-central-1",
+          "ca-west-1",
+          "ap-southeast-5",
+          "us-northeast-1",
+          "mx-central-1",
+          "ap-southeast-7",
+          "ap-east-2",
+          "ap-southeast-6",
+          "ap-northeast-3"
+        ]
+      },
+      "Id": "justInTimeNodeAccess",
+      "Url": "/systems-manager/just-in-time-node-access",
+      "isNew": true,
+      "LearnMorePath": "/console/systems-manager/just-in-time-node-access",
+      "Blacklist": {
+        "Regions": [
+          "us-gov-west-1",
+          "cn-north-1",
+          "us-iso-east-1",
+          "us-isob-east-1",
+          "cn-northwest-1",
+          "us-gov-east-1",
+          "us-isoc-east-1",
+          "us-iso-west-1",
+          "us-isod-east-1",
+          "us-isob-closed-1",
+          "us-isof-east-1",
+          "us-isof-south-1",
+          "eu-isoe-west-1",
+          "us-isob-west-1",
+          "eusc-de-east-1",
+          "ap-east-1",
+          "me-south-1",
+          "af-south-1",
+          "eu-south-1",
+          "in-amazon-1",
+          "ap-southeast-3",
+          "me-central-1",
+          "eu-central-2",
+          "eu-south-2",
+          "ap-south-2",
+          "ap-southeast-4",
+          "il-central-1",
+          "ca-west-1",
+          "ap-southeast-5",
+          "us-northeast-1",
+          "mx-central-1",
+          "ap-southeast-7",
+          "ap-east-2",
+          "ap-southeast-6",
+          "ap-northeast-3"
+        ]
+      }
+    },
+    {
+      "Denylist": {
+        "Regions": [
+          "us-gov-west-1",
+          "cn-north-1",
+          "us-iso-east-1",
+          "us-isob-east-1",
+          "cn-northwest-1",
+          "us-gov-east-1",
+          "us-isoc-east-1",
+          "us-iso-west-1",
+          "us-isod-east-1",
+          "us-isob-closed-1",
+          "us-isof-east-1",
+          "us-isof-south-1",
+          "eu-isoe-west-1",
+          "us-isob-west-1",
+          "eusc-de-east-1",
+          "ap-east-1",
+          "me-south-1",
+          "af-south-1",
+          "eu-south-1",
+          "in-amazon-1",
+          "ap-southeast-3",
+          "me-central-1",
+          "eu-central-2",
+          "eu-south-2",
+          "ap-south-2",
+          "ap-southeast-4",
+          "il-central-1",
+          "ca-west-1",
+          "ap-southeast-5",
+          "us-northeast-1",
+          "mx-central-1",
+          "ap-southeast-7",
+          "ap-east-2",
+          "ap-southeast-6",
+          "ap-northeast-3"
+        ]
+      },
+      "Id": "settings",
+      "Url": "/systems-manager/settings",
+      "ripId": "ssm-luna-console",
+      "Blacklist": {
+        "Regions": [
+          "us-gov-west-1",
+          "cn-north-1",
+          "us-iso-east-1",
+          "us-isob-east-1",
+          "cn-northwest-1",
+          "us-gov-east-1",
+          "us-isoc-east-1",
+          "us-iso-west-1",
+          "us-isod-east-1",
+          "us-isob-closed-1",
+          "us-isof-east-1",
+          "us-isof-south-1",
+          "eu-isoe-west-1",
+          "us-isob-west-1",
+          "eusc-de-east-1",
+          "ap-east-1",
+          "me-south-1",
+          "af-south-1",
+          "eu-south-1",
+          "in-amazon-1",
+          "ap-southeast-3",
+          "me-central-1",
+          "eu-central-2",
+          "eu-south-2",
+          "ap-south-2",
+          "ap-southeast-4",
+          "il-central-1",
+          "ca-west-1",
+          "ap-southeast-5",
+          "us-northeast-1",
+          "mx-central-1",
+          "ap-southeast-7",
+          "ap-east-2",
+          "ap-southeast-6",
+          "ap-northeast-3"
+        ]
+      }
+    },
+    {
+      "Id": "nodeTools",
+      "Services": [
+        {
+          "Id": "compliance",
+          "ripId": "StateManager",
+          "Url": "/systems-manager/compliance"
+        },
+        {
+          "Id": "distributor",
+          "ripId": "ssm-distributor",
+          "Url": "/systems-manager/distributor"
+        },
+        {
+          "Denylist": {
+            "Regions": [
+              "us-isob-east-1",
+              "us-iso-east-1",
+              "us-iso-west-1"
+            ]
+          },
+          "Id": "fleetManager",
+          "ripId": "fleet-manager",
+          "Url": "/systems-manager/fleet-manager",
+          "Blacklist": {
+            "Regions": [
+              "us-isob-east-1",
+              "us-iso-east-1",
+              "us-iso-west-1"
+            ]
+          }
+        },
+        {
+          "Id": "activations",
+          "ripId": "beagleauth",
+          "Url": "/systems-manager/activations"
+        },
+        {
+          "Id": "inventory",
+          "ripId": "ec2inventory",
+          "Url": "/systems-manager/inventory"
+        },
+        {
+          "Id": "patchManagement",
+          "ripId": "patch-baseline",
+          "Url": "/systems-manager/patch-manager"
+        },
+        {
+          "Id": "runCommand",
+          "ripId": "RunCommand",
+          "Url": "/systems-manager/run-command"
+        },
+        {
+          "Id": "sessionManager",
+          "ripId": "MessageGatewayService",
+          "Url": "/systems-manager/session-manager"
+        },
+        {
+          "Id": "stateManager",
+          "ripId": "StateManager",
+          "Url": "/systems-manager/state-manager"
+        }
+      ]
+    },
+    {
+      "Id": "changeManagementTools",
+      "Services": [
+        {
+          "Id": "automation",
+          "ripId": "amia",
+          "Url": "/systems-manager/automation"
+        },
+        {
+          "Denylist": {
+            "Regions": [
+              "us-isob-east-1",
+              "us-iso-east-1",
+              "us-iso-west-1",
+              "us-isof-south-1",
+              "us-isof-east-1",
+              "eu-isoe-west-1"
+            ]
+          },
+          "Id": "changeCalendar",
+          "ripId": "ssm-change-management",
+          "Url": "/systems-manager/change-calendar",
+          "Blacklist": {
+            "Regions": [
+              "us-isob-east-1",
+              "us-iso-east-1",
+              "us-iso-west-1",
+              "us-isof-south-1",
+              "us-isof-east-1",
+              "eu-isoe-west-1"
+            ]
+          }
+        },
+        {
+          "Denylist": {
+            "Regions": [
+              "us-gov-west-1",
+              "us-gov-east-1",
+              "us-isob-east-1",
+              "us-iso-east-1",
+              "us-iso-west-1",
+              "us-isof-south-1",
+              "us-isof-east-1",
+              "eu-isoe-west-1"
+            ]
+          },
+          "Id": "changeManager",
+          "ripId": "ssm-change-manager",
+          "Url": "/systems-manager/change-manager",
+          "Blacklist": {
+            "Regions": [
+              "us-gov-west-1",
+              "us-gov-east-1",
+              "us-isob-east-1",
+              "us-iso-east-1",
+              "us-iso-west-1",
+              "us-isof-south-1",
+              "us-isof-east-1",
+              "eu-isoe-west-1"
+            ]
+          }
+        },
+        {
+          "Id": "documents",
+          "ripId": "ssm-document",
+          "Url": "/systems-manager/documents"
+        },
+        {
+          "Id": "maintenanceWindows",
+          "ripId": "maintenancewindow",
+          "Url": "/systems-manager/maintenance-windows"
+        },
+        {
+          "Id": "quickSetup",
+          "Url": "/systems-manager/quick-setup",
+          "Denylist": {
+            "Regions": [
+              "us-isob-east-1",
+              "us-iso-east-1",
+              "us-iso-west-1",
+              "us-isof-south-1",
+              "us-isof-east-1",
+              "eu-isoe-west-1",
+              "ap-northeast-3",
+              "ap-southeast-3",
+              "me-central-1",
+              "eu-south-2",
+              "eu-central-2",
+              "ap-south-2",
+              "ap-southeast-4",
+              "il-central-1",
+              "ca-west-1",
+              "ap-southeast-5",
+              "ap-southeast-7",
+              "us-northeast-1",
+              "mx-central-1",
+              "ap-east-2"
+            ]
+          },
+          "Blacklist": {
+            "Regions": [
+              "us-isob-east-1",
+              "us-iso-east-1",
+              "us-iso-west-1",
+              "us-isof-south-1",
+              "us-isof-east-1",
+              "eu-isoe-west-1",
+              "ap-northeast-3",
+              "ap-southeast-3",
+              "me-central-1",
+              "eu-south-2",
+              "eu-central-2",
+              "ap-south-2",
+              "ap-southeast-4",
+              "il-central-1",
+              "ca-west-1",
+              "ap-southeast-5",
+              "ap-southeast-7",
+              "us-northeast-1",
+              "mx-central-1",
+              "ap-east-2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "Id": "applicationTools",
+      "Services": [
+        {
+          "Id": "appConfig",
+          "ripId": "appconfig",
+          "Url": "/systems-manager/appconfig"
+        },
+        {
+          "Denylist": {
+            "Regions": [
+              "us-northeast-1",
+              "ap-east-2",
+              "ap-southeast-6",
+              "me-west-1",
+              "us-isob-east-1",
+              "us-iso-east-1",
+              "us-iso-west-1",
+              "us-isof-south-1",
+              "us-isof-east-1",
+              "eu-isoe-west-1"
+            ]
+          },
+          "Id": "appManager",
+          "ripId": "ssm-applicationmanager",
+          "Url": "/systems-manager/appmanager",
+          "Blacklist": {
+            "Regions": [
+              "us-northeast-1",
+              "ap-east-2",
+              "ap-southeast-6",
+              "me-west-1",
+              "us-isob-east-1",
+              "us-iso-east-1",
+              "us-iso-west-1",
+              "us-isof-south-1",
+              "us-isof-east-1",
+              "eu-isoe-west-1"
+            ]
+          }
+        },
+        {
+          "Id": "parameterStore",
+          "ripId": "parameterstore",
+          "Url": "/systems-manager/parameters"
+        }
+      ]
+    },
+    {
+      "Denylist": {
+        "Regions": [
+          "us-isob-east-1",
+          "us-iso-east-1",
+          "us-iso-west-1",
+          "us-isof-south-1",
+          "us-isof-east-1",
+          "eu-isoe-west-1"
+        ]
+      },
+      "Id": "operationTools",
+      "Services": [
+        {
+          "Denylist": {
+            "Regions": [
+              "cn-north-1",
+              "cn-northwest-1",
+              "us-gov-west-1",
+              "us-gov-east-1",
+              "us-isob-east-1",
+              "us-iso-east-1",
+              "us-iso-west-1",
+              "us-isof-south-1",
+              "us-isof-east-1",
+              "eu-isoe-west-1",
+              "me-central-1",
+              "eu-south-2",
+              "eu-central-2",
+              "ap-south-2",
+              "ap-southeast-4",
+              "il-central-1",
+              "ca-west-1",
+              "ap-southeast-5",
+              "ap-southeast-7",
+              "us-northeast-1",
+              "mx-central-1"
+            ]
+          },
+          "Id": "dashboard",
+          "ripId": "ssm-explorer",
+          "Url": "/systems-manager/explorer/cloudwatch",
+          "Blacklist": {
+            "Regions": [
+              "cn-north-1",
+              "cn-northwest-1",
+              "us-gov-west-1",
+              "us-gov-east-1",
+              "us-isob-east-1",
+              "us-iso-east-1",
+              "us-iso-west-1",
+              "us-isof-south-1",
+              "us-isof-east-1",
+              "eu-isoe-west-1",
+              "me-central-1",
+              "eu-south-2",
+              "eu-central-2",
+              "ap-south-2",
+              "ap-southeast-4",
+              "il-central-1",
+              "ca-west-1",
+              "ap-southeast-5",
+              "ap-southeast-7",
+              "us-northeast-1",
+              "mx-central-1"
+            ]
+          }
+        },
+        {
+          "Denylist": {
+            "Regions": [
+              "us-isob-east-1",
+              "us-iso-east-1",
+              "us-iso-west-1",
+              "us-isof-south-1",
+              "us-isof-east-1",
+              "eu-isoe-west-1"
+            ]
+          },
+          "Id": "explorer",
+          "ripId": "ssm-explorer",
+          "Url": "/systems-manager/explorer",
+          "Blacklist": {
+            "Regions": [
+              "us-isob-east-1",
+              "us-iso-east-1",
+              "us-iso-west-1",
+              "us-isof-south-1",
+              "us-isof-east-1",
+              "eu-isoe-west-1"
+            ]
+          }
+        },
+        {
+          "Denylist": {
+            "Regions": [
+              "us-gov-east-1",
+              "us-gov-west-1",
+              "us-iso-east-1",
+              "us-iso-west-1",
+              "us-isob-east-1",
+              "us-isof-south-1",
+              "us-isof-east-1",
+              "eu-isoe-west-1",
+              "eu-south-1",
+              "ap-northeast-3",
+              "ap-east-1",
+              "cn-north-1",
+              "cn-northwest-1",
+              "me-south-1",
+              "af-south-1",
+              "ap-southeast-3",
+              "me-central-1",
+              "eu-south-2",
+              "eu-central-2",
+              "ap-south-2",
+              "ap-southeast-4",
+              "il-central-1",
+              "ca-west-1",
+              "ap-southeast-5",
+              "ap-southeast-7",
+              "us-northeast-1",
+              "mx-central-1",
+              "ap-east-2"
+            ]
+          },
+          "Id": "incidentManager",
+          "ripId": "ssm-incidents",
+          "Url": "/systems-manager/incidents/home",
+          "Blacklist": {
+            "Regions": [
+              "us-gov-east-1",
+              "us-gov-west-1",
+              "us-iso-east-1",
+              "us-iso-west-1",
+              "us-isob-east-1",
+              "us-isof-south-1",
+              "us-isof-east-1",
+              "eu-isoe-west-1",
+              "eu-south-1",
+              "ap-northeast-3",
+              "ap-east-1",
+              "cn-north-1",
+              "cn-northwest-1",
+              "me-south-1",
+              "af-south-1",
+              "ap-southeast-3",
+              "me-central-1",
+              "eu-south-2",
+              "eu-central-2",
+              "ap-south-2",
+              "ap-southeast-4",
+              "il-central-1",
+              "ca-west-1",
+              "ap-southeast-5",
+              "ap-southeast-7",
+              "us-northeast-1",
+              "mx-central-1",
+              "ap-east-2"
+            ]
+          }
+        },
+        {
+          "Denylist": {
+            "Regions": [
+              "us-isob-east-1",
+              "us-iso-east-1",
+              "us-iso-west-1",
+              "us-isof-south-1",
+              "us-isof-east-1",
+              "eu-isoe-west-1"
+            ]
+          },
+          "Id": "opsItems",
+          "ripId": "ssm-ops-center",
+          "Url": "/systems-manager/opsitems",
+          "Blacklist": {
+            "Regions": [
+              "us-isob-east-1",
+              "us-iso-east-1",
+              "us-iso-west-1",
+              "us-isof-south-1",
+              "us-isof-east-1",
+              "eu-isoe-west-1"
+            ]
+          }
+        }
+      ],
+      "Blacklist": {
+        "Regions": [
+          "us-isob-east-1",
+          "us-iso-east-1",
+          "us-iso-west-1",
+          "us-isof-south-1",
+          "us-isof-east-1",
+          "eu-isoe-west-1"
+        ]
+      }
+    }
+  ]
+};
+const localization = {
+  "de": {
+    "categories": {
+      "actionsChange": "Aktionen und Änderungen",
+      "instancesNodes": "Instances und Knoten",
+      "opsCenter": "Betriebsmanagement",
+      "quickSetup": "Schnelle Einrichtung",
+      "sharedResources": "Freigegebene Ressourcen",
+      "applicationManagement": "Anwendungsverwaltung",
+      "changeManagement": "Änderungsmanagement",
+      "nodeManagement": "Knotenverwaltung",
+      "nodeTasks": "Knotenaufgaben",
+      "nodeTools": "Knoten-Tools",
+      "operationTools": "Tools für den Betrieb",
+      "applicationTools": "Tools für die Anwendung",
+      "changeManagementTools": "Tools für das Änderungsmanagement",
+      "reviewNodeInsights": "Knotenerkenntnisse bewerten",
+      "exploreNodes": "Knoten erkunden",
+      "diagnoseAndRemediate": "Diagnose und Behebung",
+      "justInTimeNodeAccess": "Just-in-Time-Knotenzugriff",
+      "settings": "Einstellungen"
+    },
+    "services": {
+      "activations": "Hybrid-Aktivierungen",
+      "appConfig": "AppConfig",
+      "automation": "Automatisierung",
+      "compliance": "Compliance",
+      "dashboard": "CloudWatch-Dashboard",
+      "distributor": "Distributor",
+      "documents": "Dokumente",
+      "explorer": "Explorer",
+      "fleetManager": "Flottenmanager",
+      "inventory": "Inventar",
+      "maintenanceWindows": "Wartungsfenster",
+      "managedInstances": "Verwaltete Instances",
+      "opsItems": "OpsCenter",
+      "parameterStore": "Parameterspeicher",
+      "patchManagement": "Patchmanager",
+      "runCommand": "Befehl ausführen",
+      "sessionManager": "Sitzungsmanager",
+      "stateManager": "Statusmanager",
+      "changeCalendar": "Kalender ändern",
+      "appManager": "Anwendungsverwalter",
+      "changeManager": "Änderungsmanager",
+      "incidentManager": "Vorfallmanager",
+      "quickSetup": "Schnelle Einrichtung"
+    },
+    "servicePopover": {
+      "justInTimeNodeAccess": {
+        "header": "Einführung des Just-in-Time-Knotenzugriffs",
+        "content": "Bieten Sie Just-in-Time-Zugriff auf Knoten in Hybrid- und Multi-Cloud-Umgebungen."
+      }
+    },
+    "labelText": "Neu",
+    "learnMore": "Weitere Informationen"
+  },
+  "en": {
+    "categories": {
+      "actionsChange": "Actions & Change",
+      "instancesNodes": "Instances & Nodes",
+      "opsCenter": "Operations Management",
+      "quickSetup": "Quick Setup",
+      "sharedResources": "Shared Resources",
+      "applicationManagement": "Application Management",
+      "changeManagement": "Change Management",
+      "nodeManagement": "Node Management",
+      "nodeTasks": "Node Tasks",
+      "nodeTools": "Node Tools",
+      "operationTools": "Operations Tools",
+      "applicationTools": "Application Tools",
+      "changeManagementTools": "Change Management Tools",
+      "reviewNodeInsights": "Review node insights",
+      "exploreNodes": "Explore nodes",
+      "diagnoseAndRemediate": "Diagnose and remediate",
+      "justInTimeNodeAccess": "Just-in-time node access",
+      "settings": "Settings"
+    },
+    "services": {
+      "activations": "Hybrid Activations",
+      "appConfig": "AppConfig",
+      "automation": "Automation",
+      "compliance": "Compliance",
+      "dashboard": "CloudWatch Dashboard",
+      "distributor": "Distributor",
+      "documents": "Documents",
+      "explorer": "Explorer",
+      "fleetManager": "Fleet Manager",
+      "inventory": "Inventory",
+      "maintenanceWindows": "Maintenance Windows",
+      "managedInstances": "Managed Instances",
+      "opsItems": "OpsCenter",
+      "parameterStore": "Parameter Store",
+      "patchManagement": "Patch Manager",
+      "quickSetup": "Quick Setup",
+      "runCommand": "Run Command",
+      "sessionManager": "Session Manager",
+      "stateManager": "State Manager",
+      "changeCalendar": "Change Calendar",
+      "appManager": "Application Manager",
+      "changeManager": "Change Manager",
+      "incidentManager": "Incident Manager"
+    },
+    "servicePopover": {
+      "justInTimeNodeAccess": {
+        "header": "Introducing just-in-time node access",
+        "content": "Provide just-in-time access to nodes across hybrid and multi-cloud environments."
+      }
+    },
+    "labelText": "New",
+    "learnMore": "Learn more"
+  },
+  "es": {
+    "categories": {
+      "actionsChange": "Acciones y cambios",
+      "instancesNodes": "Instancias y nodos",
+      "opsCenter": "Administración de operaciones",
+      "quickSetup": "Configuración rápida",
+      "sharedResources": "Recursos compartidos",
+      "applicationManagement": "Administración de aplicaciones",
+      "changeManagement": "Administración de cambios",
+      "nodeManagement": "Administración de nodos",
+      "nodeTasks": "Tareas de nodo",
+      "nodeTools": "Herramientas de nodo",
+      "operationTools": "Herramientas de operaciones",
+      "applicationTools": "Herramientas de aplicación",
+      "changeManagementTools": "Herramienta de administración de cambios",
+      "reviewNodeInsights": "Revisar la información de los nodos",
+      "exploreNodes": "Explorar los nodos",
+      "diagnoseAndRemediate": "Diagnosticar y corregir",
+      "justInTimeNodeAccess": "Acceso a los nodos justo a tiempo",
+      "settings": "Configuración"
+    },
+    "services": {
+      "activations": "Activaciones híbridas",
+      "appConfig": "AppConfig",
+      "automation": "Automatización",
+      "compliance": "Conformidad",
+      "dashboard": "Panel de CloudWatch",
+      "distributor": "Distribuidor",
+      "documents": "Documentos",
+      "explorer": "Explorador",
+      "fleetManager": "Administrador de flotas",
+      "inventory": "Inventario",
+      "maintenanceWindows": "Periodos de mantenimiento",
+      "managedInstances": "Instancias administradas",
+      "opsItems": "OpsCenter",
+      "parameterStore": "Parameter Store",
+      "patchManagement": "Patch Manager",
+      "runCommand": "Run Command",
+      "sessionManager": "Session Manager",
+      "stateManager": "State Manager",
+      "changeCalendar": "Cambiar calendario",
+      "appManager": "Administrador de aplicaciones",
+      "changeManager": "Administrador de cambios",
+      "incidentManager": "Administrador de incidentes",
+      "quickSetup": "Configuración rápida"
+    },
+    "servicePopover": {
+      "justInTimeNodeAccess": {
+        "header": "Presentamos el acceso a los nodos justo a tiempo",
+        "content": "Proporcione acceso justo a tiempo a los nodos en entornos híbridos y multinube."
+      }
+    },
+    "labelText": "Nuevo",
+    "learnMore": "Más información"
+  },
+  "fr": {
+    "categories": {
+      "actionsChange": "Actions et Change (modifier)",
+      "instancesNodes": "Instances et nœuds",
+      "opsCenter": "Gestion des opérations",
+      "quickSetup": "Configuration rapide",
+      "sharedResources": "Ressources partagées",
+      "applicationManagement": "Gestion des applications",
+      "changeManagement": "Gestion des modifications",
+      "nodeManagement": "Gestion des nœuds",
+      "nodeTasks": "Tâches du nœud",
+      "nodeTools": "Outils du nœud",
+      "operationTools": "Outils d’exploitation",
+      "applicationTools": "Outils d’application",
+      "changeManagementTools": "Outils de gestion des modifications",
+      "reviewNodeInsights": "Examiner les informations relatives aux nœuds",
+      "exploreNodes": "Explorer les nœuds",
+      "diagnoseAndRemediate": "Diagnostiquer et corriger",
+      "justInTimeNodeAccess": "Accès juste à temps aux nœuds",
+      "settings": "Paramètres"
+    },
+    "services": {
+      "activations": "Activations hybrides",
+      "appConfig": "AppConfig",
+      "automation": "Automatisation",
+      "compliance": "Conformité",
+      "dashboard": "Tableau de bord CloudWatch",
+      "distributor": "Distributeur",
+      "documents": "Documents",
+      "explorer": "Explorateur",
+      "fleetManager": "Gestionnaire de flottes",
+      "inventory": "Inventaire",
+      "maintenanceWindows": "Fenêtres de maintenance",
+      "managedInstances": "Instances gérées",
+      "opsItems": "OpsCenter",
+      "parameterStore": "Stockage de paramètres",
+      "patchManagement": "Gestionnaire de correctifs",
+      "runCommand": "Fonctionnalité Exécuter la commande",
+      "sessionManager": "Session Manager",
+      "stateManager": "Gestionnaire d'états",
+      "changeCalendar": "Modifier le calendrier",
+      "appManager": "Gestionnaire d’applications",
+      "changeManager": "Gestionnaire des modifications",
+      "quickSetup": "Configuration rapide",
+      "incidentManager": "Gestionnaire des incidents"
+    },
+    "servicePopover": {
+      "justInTimeNodeAccess": {
+        "header": "Présentation de l’accès aux nœuds JIT (Just-in-time)",
+        "content": "Fournissez un accès aux nœuds JIT (Just-in-time) dans les environnements hybrides et multicloud."
+      }
+    },
+    "labelText": "Nouveau",
+    "learnMore": "En savoir plus"
+  },
+  "id": {
+    "categories": {
+      "actionsChange": "Tindakan &amp; Perubahan",
+      "instancesNodes": "Instans &amp; Simpul",
+      "opsCenter": "Manajemen Operasi",
+      "quickSetup": "Pengaturan Cepat",
+      "sharedResources": "Sumber Daya Bersama",
+      "applicationManagement": "Manajemen Aplikasi",
+      "changeManagement": "Manajemen Perubahan",
+      "nodeManagement": "Manajemen Simpul",
+      "nodeTasks": "Tugas Simpul",
+      "nodeTools": "Alat Simpul",
+      "operationTools": "Alat Operasi",
+      "applicationTools": "Alat Aplikasi",
+      "changeManagementTools": "Alat Manajemen Perubahan",
+      "reviewNodeInsights": "Tinjau wawasan simpul",
+      "exploreNodes": "Jelajahi simpul",
+      "diagnoseAndRemediate": "Diagnosis dan perbaiki",
+      "justInTimeNodeAccess": "Akses simpul tepat waktu",
+      "settings": "Pengaturan"
+    },
+    "services": {
+      "activations": "Aktivasi Hibrid",
+      "appConfig": "AppConfig",
+      "automation": "Otomatisasi",
+      "compliance": "Kepatuhan",
+      "dashboard": "Dasbor CloudWatch",
+      "distributor": "Distributor",
+      "documents": "Dokumen",
+      "explorer": "Explorer",
+      "fleetManager": "Fleet Manager",
+      "inventory": "Inventaris",
+      "maintenanceWindows": "Jendela Pemeliharaan",
+      "managedInstances": "Instans Terkelola",
+      "opsItems": "OpsCenter",
+      "parameterStore": "Parameter Store",
+      "patchManagement": "Patch Manager",
+      "quickSetup": "Pengaturan Cepat",
+      "runCommand": "Jalankan Perintah",
+      "sessionManager": "Manajer Sesi",
+      "stateManager": "State Manager",
+      "changeCalendar": "Kalender Perubahan",
+      "appManager": "Application Manager",
+      "changeManager": "Manajer Perubahan",
+      "incidentManager": "Incident Manager"
+    },
+    "servicePopover": {
+      "justInTimeNodeAccess": {
+        "header": "Memperkenalkan akses simpul tepat waktu",
+        "content": "Menyediakan akses tepat waktu ke simpul di seluruh lingkungan hibrida dan multi-cloud."
+      }
+    },
+    "labelText": "Baru",
+    "learnMore": "Pelajari selengkapnya"
+  },
+  "it": {
+    "categories": {
+      "actionsChange": "Operazioni e modifiche",
+      "instancesNodes": "Istanze e nodi",
+      "opsCenter": "Gestione operazioni",
+      "quickSetup": "Configurazione rapida",
+      "sharedResources": "Risorse condivise",
+      "applicationManagement": "Gestione delle applicazioni",
+      "changeManagement": "Gestione delle modifiche",
+      "nodeManagement": "Gestione dei nodi",
+      "nodeTasks": "Attività del nodo",
+      "nodeTools": "Strumenti dei nodi",
+      "operationTools": "Strumenti operativi",
+      "applicationTools": "Strumenti applicativi",
+      "changeManagementTools": "Strumenti di gestione delle modifiche",
+      "reviewNodeInsights": "Rivedi le informazioni sui nodi",
+      "exploreNodes": "Esplora i nodi",
+      "diagnoseAndRemediate": "Diagnostica e correggi",
+      "justInTimeNodeAccess": "Accesso ai nodi just-in-time",
+      "settings": "Impostazioni"
+    },
+    "services": {
+      "activations": "Attivazioni ibride",
+      "appConfig": "AppConfig",
+      "automation": "Automazione",
+      "compliance": "Conformità",
+      "dashboard": "Panello di controllo di CloudWatch",
+      "distributor": "Distributore",
+      "documents": "Documenti",
+      "explorer": "Esplora risorse",
+      "fleetManager": "Gestore del parco istanze",
+      "inventory": "Inventario",
+      "maintenanceWindows": "Finestre di manutenzione",
+      "managedInstances": "Istanze gestite",
+      "opsItems": "OpsCenter",
+      "parameterStore": "Parameter Store",
+      "patchManagement": "Gestione patch",
+      "quickSetup": "Configurazione rapida",
+      "runCommand": "Esegui comando",
+      "sessionManager": "Session Manager",
+      "stateManager": "State Manager",
+      "changeCalendar": "Modifica calendario",
+      "appManager": "Gestore delle applicazioni",
+      "changeManager": "Gestore delle modifiche",
+      "incidentManager": "Incident Manager"
+    },
+    "servicePopover": {
+      "justInTimeNodeAccess": {
+        "header": "Presentazione dell'accesso ai nodi just-in-time",
+        "content": "Fornisci un accesso just-in-time ai nodi in ambienti ibridi e multi-cloud."
+      }
+    },
+    "labelText": "Novità",
+    "learnMore": "Ulteriori informazioni"
+  },
+  "ja": {
+    "categories": {
+      "actionsChange": "アクションと変更",
+      "instancesNodes": "インスタンスとノード",
+      "opsCenter": "運用管理",
+      "quickSetup": "高速セットアップ",
+      "sharedResources": "共有リソース",
+      "applicationManagement": "アプリケーション管理",
+      "changeManagement": "変更管理",
+      "nodeManagement": "ノード管理",
+      "nodeTasks": "ノードタスク",
+      "nodeTools": "ノードツール",
+      "operationTools": "オペレーションツール",
+      "applicationTools": "アプリケーションツール",
+      "changeManagementTools": "変更管理ツール",
+      "reviewNodeInsights": "ノードのインサイトを確認",
+      "exploreNodes": "ノードを詳しく見る",
+      "diagnoseAndRemediate": "診断および是正",
+      "justInTimeNodeAccess": "ジャストインタイムノードアクセス",
+      "settings": "設定"
+    },
+    "services": {
+      "activations": "ハイブリッドアクティベーション",
+      "appConfig": "AppConfig",
+      "automation": "自動化",
+      "compliance": "コンプライアンス",
+      "dashboard": "CloudWatch ダッシュボード",
+      "distributor": "ディストリビューター",
+      "documents": "ドキュメント",
+      "explorer": "エクスプローラー",
+      "fleetManager": "フリートマネージャー",
+      "inventory": "インベントリ",
+      "maintenanceWindows": "メンテナンスウィンドウ",
+      "managedInstances": "マネージドインスタンス",
+      "opsItems": "OpsCenter",
+      "parameterStore": "パラメータストア",
+      "patchManagement": "パッチマネージャー",
+      "quickSetup": "高速セットアップ",
+      "runCommand": "Run Command",
+      "sessionManager": "セッションマネージャー",
+      "stateManager": "ステートマネージャー",
+      "changeCalendar": "カレンダーの変更",
+      "appManager": "アプリケーションマネージャー",
+      "changeManager": "変更マネージャー",
+      "incidentManager": "インシデントマネージャー"
+    },
+    "servicePopover": {
+      "justInTimeNodeAccess": {
+        "header": "ジャストインタイムノードアクセスのご紹介",
+        "content": "ハイブリッドおよびマルチクラウド環境のノードに対するジャストインタイムアクセスを提供します。"
+      }
+    },
+    "labelText": "新規",
+    "learnMore": "詳細はこちら"
+  },
+  "ko": {
+    "categories": {
+      "actionsChange": "작업 및 변경",
+      "instancesNodes": "인스턴스 및 노드",
+      "opsCenter": "작업 관리",
+      "quickSetup": "빠른 설정",
+      "sharedResources": "공유 리소스",
+      "applicationManagement": "애플리케이션 관리",
+      "changeManagement": "변경 관리",
+      "nodeManagement": "노드 관리",
+      "nodeTasks": "노드 작업",
+      "nodeTools": "노드 도구",
+      "operationTools": "운영 도구",
+      "applicationTools": "애플리케이션 도구",
+      "changeManagementTools": "관리 도구 변경",
+      "reviewNodeInsights": "노드 인사이트 검토",
+      "exploreNodes": "노드 살펴보기",
+      "diagnoseAndRemediate": "진단 및 해결",
+      "justInTimeNodeAccess": "Just-in-Time 노드 액세스",
+      "settings": "설정"
+    },
+    "services": {
+      "activations": "하이브리드 활성화",
+      "appConfig": "AppConfig",
+      "automation": "자동화",
+      "compliance": "규정 준수",
+      "dashboard": "CloudWatch 대시보드",
+      "distributor": "배포자",
+      "documents": "문서",
+      "explorer": "탐색기",
+      "fleetManager": "플릿 관리자",
+      "inventory": "인벤토리",
+      "maintenanceWindows": "유지 관리 기간",
+      "managedInstances": "관리형 인스턴스",
+      "opsItems": "OpsCenter",
+      "parameterStore": "파라미터 스토어",
+      "patchManagement": "패치 관리자",
+      "quickSetup": "빠른 설정",
+      "runCommand": "명령 실행",
+      "sessionManager": "세션 관리자",
+      "stateManager": "상태 관리자",
+      "changeCalendar": "일정 변경",
+      "appManager": "Application Manager",
+      "changeManager": "Change Manager",
+      "incidentManager": "Incident Manager"
+    },
+    "servicePopover": {
+      "justInTimeNodeAccess": {
+        "header": "Just-in-Time 노드 액세스 소개",
+        "content": "하이브리드 및 멀티 클라우드 환경에서 노드에 대한 Just-in-Time 액세스를 제공합니다."
+      }
+    },
+    "labelText": "신규",
+    "learnMore": "자세히 알아보기"
+  },
+  "pt_BR": {
+    "categories": {
+      "actionsChange": "Ações e alterações",
+      "instancesNodes": "Instâncias e nós",
+      "opsCenter": "Gerenciamento de operações",
+      "quickSetup": "Instalação rápida",
+      "sharedResources": "Recursos compartilhados",
+      "applicationManagement": "Gerenciamento de aplicativos",
+      "changeManagement": "Gerenciamento de alterações",
+      "nodeManagement": "Gerenciamento de nós",
+      "nodeTasks": "Tarefas de nós",
+      "nodeTools": "Ferramentas de nós",
+      "operationTools": "Ferramentas de operações",
+      "applicationTools": "Ferramentas de aplicação",
+      "changeManagementTools": "Ferramentas de gerenciamento de alterações",
+      "reviewNodeInsights": "Analise insights de nós",
+      "exploreNodes": "Explorar nós",
+      "diagnoseAndRemediate": "Diagnosticar e remediar",
+      "justInTimeNodeAccess": "Acesso aos nós just-in-time",
+      "settings": "Configurações"
+    },
+    "services": {
+      "activations": "Ativações híbridas",
+      "appConfig": "Configuração do aplicativo",
+      "automation": "Automação",
+      "compliance": "Conformidade",
+      "dashboard": "Painel do CloudWatch",
+      "distributor": "Distribuidor",
+      "documents": "Documentos",
+      "explorer": "Explorer",
+      "fleetManager": "Gerenciador de frotas",
+      "inventory": "Inventário",
+      "maintenanceWindows": "Janelas de manutenção",
+      "managedInstances": "Instâncias gerenciadas",
+      "opsItems": "Centro de operações",
+      "parameterStore": "Armazém de parâmetros",
+      "patchManagement": "Gerenciador de correções",
+      "runCommand": "Comando de execução",
+      "sessionManager": "Gerenciador de sessões",
+      "stateManager": "Gerenciador de estados",
+      "changeCalendar": "Alterar calendário",
+      "appManager": "Application Manager",
+      "changeManager": "Gerenciador de alterações",
+      "quickSetup": "Instalação rápida",
+      "incidentManager": "Gerenciador de incidentes"
+    },
+    "servicePopover": {
+      "justInTimeNodeAccess": {
+        "header": "Apresentação do acesso aos nós Just-in-Time",
+        "content": "Forneça acesso imediato aos nós em ambientes híbridos e multinuvem."
+      }
+    },
+    "labelText": "Novo",
+    "learnMore": "Saiba mais"
+  },
+  "th": {
+    "categories": {
+      "actionsChange": "การดำเนินการและการเปลี่ยนแปลง",
+      "instancesNodes": "อินสแตนซ์และโหนด",
+      "opsCenter": "การจัดการการดำเนินงาน",
+      "quickSetup": "ตั้งค่าด่วน",
+      "sharedResources": "ทรัพยากรที่ใช้ร่วมกัน",
+      "applicationManagement": "การจัดการแอปพลิเคชัน",
+      "changeManagement": "การจัดการการเปลี่ยนแปลง",
+      "nodeManagement": "การจัดการโหนด"
+    },
+    "services": {
+      "activations": "การเปิดใช้งานแบบไฮบริด",
+      "appConfig": "การกำหนดค่าแอป",
+      "automation": "ระบบอัตโนมัติ",
+      "compliance": "การปฏิบัติตาม",
+      "dashboard": "แดชบอร์ด CloudWatch",
+      "distributor": "ผู้จัดจำหน่าย",
+      "documents": "เอกสาร",
+      "explorer": "เครื่องมือสำรวจ",
+      "fleetManager": "ตัวจัดการกลุ่มอินสแตนซ์",
+      "inventory": "สินค้าคงคลัง",
+      "maintenanceWindows": "กรอบเวลาการบำรุงรักษา",
+      "managedInstances": "อินสแตนซ์ที่ได้รับการจัดการ",
+      "opsItems": "ศูนย์การดำเนินงาน",
+      "parameterStore": "การจัดเก็บพารามิเตอร์",
+      "patchManagement": "ตัวจัดการแพทช์",
+      "runCommand": "เรียกใช้คำสั่ง",
+      "sessionManager": "ตัวจัดการเซสชัน",
+      "stateManager": "ตัวจัดการสถานะ",
+      "changeCalendar": "เปลี่ยนปฏิทิน",
+      "appManager": "ตัวจัดการแอปพลิเคชัน",
+      "changeManager": "เปลี่ยนตัวจัดการ",
+      "incidentManager": "ตัวจัดการเหตุการณ์"
+    },
+    "servicePopover": {
+      "automation": {
+        "header": "ขอแนะนำประสบการณ์การออกแบบภาพสำหรับระบบอัตโนมัติ",
+        "content": "ประสบการณ์การออกแบบภาพมีอินเทอร์เฟซแบบลากและวางเพื่อให้คุณสามารถสร้างและแก้ไขบันทึกการเรียกใช้อัตโนมัติได้ง่ายขึ้น"
+      }
+    },
+    "labelText": "ใหม่",
+    "learnMore": "เรียนรู้เพิ่มเติม"
+  },
+  "tr": {
+    "categories": {
+      "actionsChange": "Eylemler ve Değişiklik",
+      "instancesNodes": "Bulut Sunucuları ve Düğümler",
+      "opsCenter": "Operasyon Yönetimi",
+      "quickSetup": "Hızlı Kurulum",
+      "sharedResources": "Paylaşılan Kaynaklar",
+      "applicationManagement": "Uygulama Yönetimi",
+      "changeManagement": "Değişiklik Yönetimi",
+      "nodeManagement": "Düğüm Yönetimi",
+      "nodeTasks": "Düğüm Görevleri",
+      "nodeTools": "Düğüm Araçları",
+      "operationTools": "İşlem Araçları",
+      "applicationTools": "Uygulama Araçları",
+      "changeManagementTools": "Değişim Yönetimi Araçları",
+      "reviewNodeInsights": "Düğüm öngörülerini gözden geçirin",
+      "exploreNodes": "Düğümleri keşfedin",
+      "diagnoseAndRemediate": "Tanılayın ve düzeltin",
+      "justInTimeNodeAccess": "Tam zamanında düğüm erişimi",
+      "settings": "Ayarlar"
+    },
+    "services": {
+      "activations": "Hibrit Etkinleştirmeler",
+      "appConfig": "AppConfig",
+      "automation": "Otomasyon",
+      "compliance": "Uygunluk",
+      "dashboard": "CloudWatch Panosu",
+      "distributor": "Dağıtımcı",
+      "documents": "Belgeler",
+      "explorer": "Gezgin",
+      "fleetManager": "Filo Yöneticisi",
+      "inventory": "Envanter",
+      "maintenanceWindows": "Bakım Aralığı",
+      "managedInstances": "Yönetilen Bulut Sunucuları",
+      "opsItems": "Operasyon Merkezi",
+      "parameterStore": "Parametre Deposu",
+      "patchManagement": "Düzeltme Eki Yöneticisi",
+      "quickSetup": "Hızlı Kurulum",
+      "runCommand": "Çalıştır Komutu",
+      "sessionManager": "Oturum Yöneticisi",
+      "stateManager": "Durum Yöneticisi",
+      "changeCalendar": "Değişiklik Takvimi",
+      "appManager": "Uygulama Yöneticisi",
+      "changeManager": "Değişiklik Yöneticisi",
+      "incidentManager": "Olay Yöneticisi"
+    },
+    "servicePopover": {
+      "justInTimeNodeAccess": {
+        "header": "Tam zamanında düğüm erişimiyle tanışın",
+        "content": "Hibrit ve çoklu bulut ortamlarındaki düğümlere tam zamanında erişim sağlayın."
+      }
+    },
+    "labelText": "Yeni",
+    "learnMore": "Daha fazla bilgi edinin"
+  },
+  "zh_CN": {
+    "categories": {
+      "actionsChange": "操作和变更",
+      "instancesNodes": "实例和节点",
+      "opsCenter": "运营管理",
+      "quickSetup": "快速设置",
+      "sharedResources": "已共享的资源",
+      "applicationManagement": "应用程序管理",
+      "changeManagement": "更改管理",
+      "nodeManagement": "节点管理",
+      "nodeTasks": "节点任务",
+      "nodeTools": "节点工具",
+      "operationTools": "操作工具",
+      "applicationTools": "应用程序工具",
+      "changeManagementTools": "更改管理工具",
+      "reviewNodeInsights": "查看节点见解",
+      "exploreNodes": "探索节点",
+      "diagnoseAndRemediate": "诊断和修复",
+      "justInTimeNodeAccess": "即时节点访问",
+      "settings": "设置"
+    },
+    "services": {
+      "activations": "混合激活",
+      "appConfig": "AppConfig",
+      "automation": "自动化",
+      "compliance": "合规性",
+      "dashboard": "CloudWatch 控制面板",
+      "distributor": "经销商",
+      "documents": "文档",
+      "explorer": "Explorer",
+      "fleetManager": "队列管理器",
+      "inventory": "库存",
+      "maintenanceWindows": "维护时段",
+      "managedInstances": "托管实例",
+      "opsItems": "OpsCenter",
+      "parameterStore": "Parameter Store",
+      "patchManagement": "补丁管理器",
+      "quickSetup": "快速设置功能",
+      "runCommand": "运行命令",
+      "sessionManager": "会话管理器",
+      "stateManager": "状态管理器",
+      "changeCalendar": "更改日历",
+      "appManager": "应用程序管理器",
+      "changeManager": "更改管理器",
+      "incidentManager": "事件管理器"
+    },
+    "servicePopover": {
+      "justInTimeNodeAccess": {
+        "header": "引入即时节点访问权限",
+        "content": "为混合环境和多云环境中的节点提供即时访问权限。"
+      }
+    },
+    "labelText": "新建",
+    "learnMore": "了解详情"
+  },
+  "zh_TW": {
+    "categories": {
+      "actionsChange": "動作與變更",
+      "instancesNodes": "執行個體與節點",
+      "opsCenter": "作業管理",
+      "quickSetup": "快速設定",
+      "sharedResources": "共用的資源",
+      "applicationManagement": "應用程式管理",
+      "changeManagement": "變更管理",
+      "nodeManagement": "節點管理",
+      "nodeTasks": "節點任務",
+      "nodeTools": "節點工具",
+      "operationTools": "操作工具",
+      "applicationTools": "應用程式工具",
+      "changeManagementTools": "變更管理工具",
+      "reviewNodeInsights": "檢閱節點洞察",
+      "exploreNodes": "探索節點",
+      "diagnoseAndRemediate": "診斷和修復",
+      "justInTimeNodeAccess": "即時節點存取",
+      "settings": "設定"
+    },
+    "services": {
+      "activations": "混合啟動",
+      "appConfig": "AppConfig",
+      "automation": "自動化",
+      "compliance": "合規",
+      "dashboard": "CloudWatch 儀表板",
+      "distributor": "經銷商",
+      "documents": "文件",
+      "explorer": "Explorer",
+      "fleetManager": "機群管理員",
+      "inventory": "庫存",
+      "maintenanceWindows": "維護時段",
+      "managedInstances": "受管執行個體",
+      "opsItems": "OpsCenter",
+      "parameterStore": "參數儲存",
+      "patchManagement": "修補程式管理器",
+      "runCommand": "執行命令",
+      "sessionManager": "工作階段管理器",
+      "stateManager": "狀態管理器",
+      "changeCalendar": "變更行事曆",
+      "appManager": "應用程式管理員",
+      "changeManager": "變更管理員",
+      "quickSetup": "快速設定",
+      "incidentManager": "事件管理員"
+    },
+    "servicePopover": {
+      "justInTimeNodeAccess": {
+        "header": "即時節點存取簡介",
+        "content": "在混合雲端和多重雲端環境中提供即時節點存取權。"
+      }
+    },
+    "labelText": "新增",
+    "learnMore": "進一步了解"
+  }
+};
+
+window.Aramis.navigationConfig = {...newConfig, "Localization": localization};
+if (!isLunaPage) {
+  let separatorSelector = "div#app nav > div > div > div > div";
+  if (window.location.href.includes('/appconfig')) {
+    separatorSelector = "div#app nav > div > div > div > div > div"
+  }
+  setInterval(() => {
+    const separatorsToRemove = [...document.querySelectorAll(separatorSelector)];
+    if (separatorsToRemove.length <= 1) {
+      return;
+    }
+    if (separatorsToRemove.length <= 6) {
+      separatorsToRemove.forEach(separator => separator.remove());
+      return;
+    }
+    separatorsToRemove.slice(0, lunaPaths.length - 1).forEach(separator => separator.remove());
+    separatorsToRemove.slice(lunaPaths.length, separatorsToRemove.length).forEach(separator => separator.remove())
+  }, 10);
+}
+
+if (window.AWSC &&
+    window.AWSC.Clog &&
+    window.AWSC.Clog.log &&
+    document.currentScript &&
+    window.performance &&
+    window.performance.getEntriesByName) {
+
+  const entries = window.performance.getEntriesByName(document.currentScript.src);
+  if (entries.length > 0 && entries[0].duration) {
+    window.AWSC.Clog.log({
+      key: 'load_NavConfig',
+      value: entries[0].duration,
+      unit: 'ms',
+      metricType: 'custom'
+    });
+
+    if (entries[0].transferSize && entries[0].transferSize > 0) {
+      window.AWSC.Clog.log({
+        key: 'load_NavConfig_NoCache',
+        value: entries[0].duration,
+        unit: 'ms',
+        metricType: 'custom'
+      });
+    }
+  }
+}
+
+const regions = {
+  "eu-north-1": "eu-north-1.console.aws.amazon.com",
+  "me-south-1": "me-south-1.console.aws.amazon.com",
+  "cn-north-1": "cn-north-1.console.amazonaws.cn",
+  "ap-southeast-7": "ap-southeast-7.console.aws.amazon.com",
+  "ap-south-1": "ap-south-1.console.aws.amazon.com",
+  "eu-west-3": "eu-west-3.console.aws.amazon.com",
+  "ap-southeast-3": "ap-southeast-3.console.aws.amazon.com",
+  "us-east-2": "us-east-2.console.aws.amazon.com",
+  "af-south-1": "af-south-1.console.aws.amazon.com",
+  "eu-west-1": "eu-west-1.console.aws.amazon.com",
+  "me-central-1": "me-central-1.console.aws.amazon.com",
+  "eu-central-1": "eu-central-1.console.aws.amazon.com",
+  "sa-east-1": "sa-east-1.console.aws.amazon.com",
+  "ap-east-1": "ap-east-1.console.aws.amazon.com",
+  "ap-south-2": "ap-south-2.console.aws.amazon.com",
+  "us-east-1": "us-east-1.console.aws.amazon.com",
+  "ap-northeast-2": "ap-northeast-2.console.aws.amazon.com",
+  "ap-northeast-3": "ap-northeast-3.console.aws.amazon.com",
+  "ap-southeast-5": "ap-southeast-5.console.aws.amazon.com",
+  "eu-west-2": "eu-west-2.console.aws.amazon.com",
+  "ap-southeast-4": "ap-southeast-4.console.aws.amazon.com",
+  "eu-south-1": "eu-south-1.console.aws.amazon.com",
+  "ap-northeast-1": "ap-northeast-1.console.aws.amazon.com",
+  "us-gov-east-1": "us-gov-east-1.console.amazonaws-us-gov.com",
+  "us-gov-west-1": "us-gov-west-1.console.amazonaws-us-gov.com",
+  "us-west-2": "us-west-2.console.aws.amazon.com",
+  "mx-central-1": "mx-central-1.console.aws.amazon.com",
+  "us-west-1": "us-west-1.console.aws.amazon.com",
+  "ap-southeast-1": "ap-southeast-1.console.aws.amazon.com",
+  "ap-southeast-2": "ap-southeast-2.console.aws.amazon.com",
+  "il-central-1": "il-central-1.console.aws.amazon.com",
+  "ap-east-2": "ap-east-2.console.aws.amazon.com",
+  "ca-central-1": "ca-central-1.console.aws.amazon.com",
+  "ca-west-1": "ca-west-1.console.aws.amazon.com",
+  "eu-south-2": "eu-south-2.console.aws.amazon.com",
+  "cn-northwest-1": "cn-northwest-1.console.amazonaws.cn",
+  "eu-central-2": "eu-central-2.console.aws.amazon.com"
+}
+
+if (typeof window !== 'undefined' && window.location.host.includes('.console.') && window.location.host.split('.').length === 5) {
+  const regionParam = new URLSearchParams(window.location.search.substring(1)).get('region');
+  if (regionParam) {
+    const regionEndpoint = regions[regionParam]
+    if (regionEndpoint) {
+      if (!window.location.host.includes(regionParam)) {
+        window.location.host = regionEndpoint;
+      }
+    }
+  }
+}

@@ -1,0 +1,197 @@
+JSON permissions lab
+
+---Resources---
+AwsRegionName
+us-west-2
+
+EC2RoleARN
+arn:aws:iam::433060848438:role/ec2-lab-role
+
+KMSGreenKeyARN
+arn:aws:kms:us-west-2:433060848438:key/63d50fae-dac6-42fc-9aad-9805151f40df
+
+KMSGreenKeyID
+63d50fae-dac6-42fc-9aad-9805151f40df
+
+KMSRedKeyID
+2095861b-80b6-4a95-8165-1a9fc5a4ddcc
+
+LabBucketName
+mylabbucket-443505663
+
+PrivateInstanceSSMUrl
+https://us-west-2.console.aws.amazon.com/systems-manager/session-manager/i-093eedea9d164cfc3?region=us-west-2
+
+PublicInstanceSSMUrl
+https://us-west-2.console.aws.amazon.com/systems-manager/session-manager/i-05fcc984441ce367a?region=us-west-2
+
+VPCEndpointID
+vpce-008736a8b735c6bfa
+
+
+---CLI Calls---
+---Upload an object and encrypt using SSE-S3---
+aws --endpoint-url https://s3.$lab_region.amazonaws.com s3api put-object \
+--bucket $lab_bucket \
+--body sses3_object.txt \
+--key sses3_object.txt \
+--server-side-encryption AES256
+
+
+
+---Allow SSL requests only---
+{
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Sid": "Allow SSL Requests Only",
+        "Action": "s3:*",
+        "Effect": "Deny",
+        "Resource": [
+          "arn:aws:s3:::mylabbucket-443505663",
+          "arn:aws:s3:::mylabbucket-443505663/*"
+        ],
+        "Principal": "*",
+        "Condition": {
+            "Bool": {
+              "aws:SecureTransport": "false"
+            }
+          }
+      }
+    ]
+}
+
+
+---Access to specific VPC endpoints only, deny all---
+ {
+       "Sid": "Access to specific VPCE only",
+       "Action":[ "s3:GetObject","s3:PutObject","s3:ListBucket"],
+       "Effect": "Deny",
+       "Resource": ["arn:aws:s3:::mylabbucket-443505663",
+                    "arn:aws:s3:::mylabbucket-443505663/*"],
+                    "Principal":{"AWS":"arn:aws:iam::433060848438:role/ec2-lab-role"},
+       "Condition": {
+         "StringNotEquals": {
+           "aws:SourceVpce": "vpce-008736a8b735c6bfa"
+         }
+       }
+     }
+
+-- full policy together in one rule
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "Allow SSL Requests Only",
+            "Effect": "Deny",
+            "Principal": "*",
+            "Action": "s3:*",
+            "Resource": [
+                "arn:aws:s3:::mylabbucket-443505663",
+                "arn:aws:s3:::mylabbucket-443505663/*"
+            ],
+            "Condition": {
+                "Bool": {
+                    "aws:SecureTransport": "false"
+                }
+            }
+        },
+        {
+            "Sid": "Access to specific VPCE only",
+            "Effect": "Deny",
+            "Principal": {
+                "AWS": "arn:aws:iam::433060848438:role/ec2-lab-role"
+            },
+            "Action": [
+                "s3:GetObject",
+                "s3:PutObject",
+                "s3:ListBucket"
+            ],
+            "Resource": [
+                "arn:aws:s3:::mylabbucket-443505663",
+                "arn:aws:s3:::mylabbucket-443505663/*"
+            ],
+            "Condition": {
+                "StringNotEquals": {
+                    "aws:SourceVpce": "vpce-008736a8b735c6bfa"
+                }
+            }
+        }
+    ]
+}
+
+---Allow KMS signed uploads only---
+	{
+                "Sid": "Deny Incorrect KMS Keys",
+                "Effect": "Deny",
+                "Principal": "*",
+                "Action": "s3:PutObject",
+                "Resource": "arn:aws:s3:::mylabbucket-443505663/*",
+                "Condition": {
+                    "StringNotEquals": {
+                          "s3:x-amz-server-side-encryption-aws-kms-key-id": "arn:aws:kms:us-west-2:433060848438:key/63d50fae-dac6-42fc-9aad-9805151f40df"
+                             }
+                   }
+           }
+
+
+---full S3 policy---
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "Allow SSL Requests Only",
+            "Effect": "Deny",
+            "Principal": "*",
+            "Action": "s3:*",
+            "Resource": [
+                "arn:aws:s3:::mylabbucket-443505663",
+                "arn:aws:s3:::mylabbucket-443505663/*"
+            ],
+            "Condition": {
+                "Bool": {
+                    "aws:SecureTransport": "false"
+                }
+            }
+        },
+        {
+            "Sid": "Access to specific VPCE only",
+            "Effect": "Deny",
+            "Principal": {
+                "AWS": "arn:aws:iam::433060848438:role/ec2-lab-role"
+            },
+            "Action": [
+                "s3:GetObject",
+                "s3:PutObject",
+                "s3:ListBucket"
+            ],
+            "Resource": [
+                "arn:aws:s3:::mylabbucket-443505663",
+                "arn:aws:s3:::mylabbucket-443505663/*"
+            ],
+            "Condition": {
+                "StringNotEquals": {
+                    "aws:SourceVpce": "vpce-008736a8b735c6bfa"
+                }
+            }
+        },
+        {
+            "Sid": "Deny Incorrect KMS Keys",
+            "Effect": "Deny",
+            "Principal": "*",
+            "Action": "s3:PutObject",
+            "Resource": "arn:aws:s3:::mylabbucket-443505663/*",
+            "Condition": {
+                "StringNotEquals": {
+                    "s3:x-amz-server-side-encryption-aws-kms-key-id": "arn:aws:kms:us-west-2:433060848438:key/63d50fae-dac6-42fc-9aad-9805151f40df"
+                }
+            }
+        }
+    ]
+}
+
+
+
+
+
+
